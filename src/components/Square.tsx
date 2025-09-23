@@ -4,8 +4,11 @@ type SquareProps = {
 };
 
 export default function Square({ value, onSquareClick }: SquareProps) {
+
+  const classes = `square ${value === "X" ? "x" : value === "O" ? "o" : ""}`;
+
   return (
-    <button className="square" onClick={onSquareClick}>
+    <button className={classes} onClick={onSquareClick}>
       {value}
     </button>
   );
