@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Board from "./components/Board";
+import { calculateWinner } from "./utils/calculateWinner";
 
 export default function Game() {
   const [history, setHistory] = useState<(string | null)[][]>([
@@ -9,6 +10,9 @@ export default function Game() {
 
   const xIsNext = currentMove % 2 === 0;
   const currentSquares = history[currentMove];
+
+  const winner = calculateWinner(currentSquares);
+  const isDraw = !winner && currentSquares.every((square) => square !== null);
 
   function handlePlay(nextSquares: (string | null)[]) {
     const nextHistory = [...history.slice(0, currentMove + 1), nextSquares];
@@ -28,12 +32,22 @@ export default function Game() {
     </li>
   ));
 
+  let status;
+  if (winner) {
+    status = `Winner: ${winner}`;
+  } else if (isDraw) {
+    status = "It's a draw!";
+  } else {
+    status = `Next player: ${xIsNext ? "X" : "O"}`;
+  }
+
   return (
     <div className="game">
       <div className="game-board">
         <Board xIsNext={xIsNext} squares={currentSquares} onPlay={handlePlay} />
       </div>
       <div className="game-info">
+        <div className="status">{status}</div>
         <ol>{moves}</ol>
       </div>
     </div>

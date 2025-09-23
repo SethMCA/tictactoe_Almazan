@@ -17,8 +17,12 @@ export default function Board({ xIsNext, squares, onPlay }: BoardProps) {
   }
 
   const winner = calculateWinner(squares);
+  const isDraw = !winner && squares.every((square) => square !== null);
+
   const status = winner
     ? `Winner: ${winner}`
+    : isDraw
+    ? "It's a draw!"
     : `Next player: ${xIsNext ? "X" : "O"}`;
 
   return (

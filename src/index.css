@@ -73,9 +73,12 @@ button:focus-visible {
 
 .game {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;  /* Arrange board and buttons side by side */
   align-items: center;
-  gap: 1rem;
+  justify-content: center; /* Center game content */
+  gap: 2rem; /* Space between the board and buttons */
+  width: 100%; /* Take full width */
+  height: 100vh; /* Full viewport height */
 }
 
 .status {
@@ -114,13 +117,12 @@ button:focus-visible {
   background: #555;
 }
 
-.game-info ol {
-  padding: 0;
-  list-style: none;
+.game-info {
   display: flex;
-  flex-direction: column;
+  flex-direction: column; /* Stack the buttons vertically */
   gap: 0.5rem;
-  align-items: center;
+  align-items: flex-start; /* Align buttons to the left */
+  justify-content: flex-start;
 }
 
 .game-info button {
@@ -135,4 +137,17 @@ button:focus-visible {
 
 .game-info button:hover {
   background-color: #333;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
 }
