@@ -90,7 +90,11 @@ button:focus-visible {
 .game-board {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 10px;
+  background-color: #111; /* Dark background for the board */
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.7), 0 0 50px rgba(0, 255, 255, 0.7);
 }
 
 .board-row {
@@ -133,6 +137,22 @@ button:focus-visible {
   cursor: pointer;
   border-radius: 6px;
   transition: background-color 0.2s ease;
+}
+
+.square:hover {
+  background: #444;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.8), 0 0 35px rgba(0, 255, 255, 0.8);  /* Neon glow effect on hover */
+}
+
+/* === Neon X and O Styling === */
+.square.x {
+  color: #4da6ff; /* Neon blue for X */
+  text-shadow: 0 0 10px #4da6ff, 0 0 20px #4da6ff, 0 0 30px #4da6ff; /* Blue neon glow */
+}
+
+.square.o {
+  color: #ff4d4d; /* Neon red for O */
+  text-shadow: 0 0 10px #ff4d4d, 0 0 20px #ff4d4d, 0 0 30px #ff4d4d; /* Red neon glow */
 }
 
 .game-info button:hover {
